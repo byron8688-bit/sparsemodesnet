@@ -1,3 +1,4 @@
+import time
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
@@ -12,17 +13,22 @@ from sparsemodesnet.training.train import train_statedecoder
 from sparsemodesnet.training.dense2sparse import dense2sparse
 from .logging import _setup_experiment_logging, _log_experiment_info
 
-def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
+def fit(X_np: np.ndarray, config: SparseModesNetConfig,
+        return_time: bool = False) -> tuple:
     """
     Main driver function using configuration object.
-    
+
     Parameters
     ----------
     X_np : np.ndarray, shape (d, n)
         Data matrix
     config : SparseModesNetConfig
         Complete configuration object
-        
+    return_time : bool, optional
+        If True, the wall-clock training time (seconds) is appended to the
+        returned tuple. It is the sum of the sparse mode selection stage and
+        the decoder training stage (POD and preprocessing are excluded).
+
     Returns
     -------
     model : SparseModesNet or StateDecoder
@@ -33,6 +39,10 @@ def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
         Mode weights
     path_history : dict
         Training/selection history
+    rel_error : float
+        Relative reconstruction error
+    train_time : float
+        Only returned if ``return_time`` is True
     """
     # Setup logging
     if config.experiment.enable_logging:
@@ -67,6 +77,7 @@ def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
                 I_nn = config.training.I_nn
 
             omegas, path_history = None, None
+            selection_time = 0.0
         else:
             print(f"\n=== SparseModesNet (Mode Selection) on "
                   f"{config.experiment.label}: d={X_proc.shape[0]}," 
@@ -81,9 +92,12 @@ def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
                 )
 
             # Run dense-to-sparse mode selection
-            I_nn, omegas, path_history = dense2sparse(X_proc, Z_np, 
+            t_sel = time.perf_counter()
+            I_nn, omegas, path_history = dense2sparse(X_proc, Z_np,
                                                       U_tensor, config)
-             
+            _synchronize(config.training.device)
+            selection_time = time.perf_counter() - t_sel
+
         # Convert I_nn to np.array 
         I_nn = I_nn if isinstance(I_nn, np.ndarray) else np.array(I_nn)
         
@@ -114,12 +128,14 @@ def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
                       else torch.float32
             )
 
+        t_dec = time.perf_counter()
         if config.network.network_type == 'QM':
             residual = X_pp - U_np @ Z_pp
-            Z_quad_pp = _quadratic_mapping_numpy(Z_pp.T).T 
-            W_nn_T, _ = lstsq_l2(Z_quad_pp.T, residual.T, 
+            Z_quad_pp = _quadratic_mapping_numpy(Z_pp.T).T
+            W_nn_T, _ = lstsq_l2(Z_quad_pp.T, residual.T,
                                  reg_magnitude=config.training.reg_param)
             W_nn = W_nn_T.T
+            decoder_time = time.perf_counter() - t_dec
             X_hat_np = U_np @ Z_pp + W_nn @ Z_quad_pp
             decoder = lambda z: U_np @ z + W_nn @ _quadratic_mapping_numpy(z.T).T
         elif config.network.network_type == 'CM':
@@ -128,6 +144,7 @@ def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
             W_nn_T, _ = lstsq_l2(Z_cubic_pp.T, residual.T,
                                  reg_magnitude=config.training.reg_param)
             W_nn = W_nn_T.T
+            decoder_time = time.perf_counter() - t_dec
             X_hat_np = U_np @ Z_pp + W_nn @ Z_cubic_pp
             decoder = lambda z: U_np @ z + W_nn @ _cubic_mapping_numpy(z.T).T
         else:
@@ -186,9 +203,11 @@ def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
                 # Retrain the weight of the nonlinear mapping
                 _, X_hat_lin_tensor, N_out_tensor = decoder(Z_pp_tensor)
                 resid = X_pp_tensor - X_hat_lin_tensor
-                decoder.update_nonlinear_weight(resid, N_out_tensor, 
+                decoder.update_nonlinear_weight(resid, N_out_tensor,
                                                 config.training.reg_param)
-            
+                _synchronize(config.training.device)
+                decoder_time = time.perf_counter() - t_dec
+
                 # Evaluate the final model
                 X_hat_tensor, _, _ = decoder(Z_pp_tensor)
                 X_hat_np = X_hat_tensor.cpu().numpy().T 
@@ -212,18 +231,36 @@ def fit(X_np: np.ndarray, config: SparseModesNetConfig) -> tuple:
                   f"only selected modes: "
                   f"{rel_error_linear:.6e}")
         
+        train_time = selection_time + decoder_time
+        if return_time:
+            print(f"Training time: mode selection {selection_time:.3f} s + "
+                  f"decoder {decoder_time:.3f} s = {train_time:.3f} s")
+
         if config.experiment.enable_logging:
             logger.info("="*50)
             logger.info(f"Experiment completed successfully!")
             logger.info(f"Selected {len(I_nn)} modes out of {config.s}")
             logger.info(f"Selected modes indices: {I_nn.tolist()}")
             logger.info(f"Final relative error: {rel_error:.6e}")
-            
+            logger.info(f"Training time: mode selection {selection_time:.3f} s"
+                        f" + decoder {decoder_time:.3f} s = {train_time:.3f} s")
+
+        if return_time:
+            return decoder, I_nn, omegas, path_history, rel_error, train_time
         return decoder, I_nn, omegas, path_history, rel_error
         
     finally:
         # Note: logging cleanup would happen here if needed
         pass
+
+
+def _synchronize(device):
+    """Wait for queued GPU work so wall-clock timers cover the actual work."""
+    device = str(device)
+    if device.startswith('cuda') and torch.cuda.is_available():
+        torch.cuda.synchronize()
+    elif device.startswith('mps') and torch.backends.mps.is_available():
+        torch.mps.synchronize()
 
 
 def _quadratic_mapping_numpy(x):

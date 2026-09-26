@@ -96,7 +96,7 @@ def dense2sparse(X_np: np.ndarray, Z_np: np.ndarray, U_tensor: torch.tensor,
             
         # Break if number of selected modes hasn't changed for several iterations
         if no_change_iterations >= config.training.max_no_change:
-            print(f"Number of selected modes unchanged for set limit of" 
+            print(f"Number of selected modes unchanged for set limit of " 
                   f"{config.training.max_no_change} "
                   f"consecutive iterations. Assuming convergence.")
             break

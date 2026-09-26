@@ -1,0 +1,41 @@
+experiment,s,method,r,selected_modes_0based_in_selection_order
+amr3Dchannel_w,10,SparseModesNet Pi3Net,1,5
+amr3Dchannel_w,10,SparseModesNet Pi3Net,2,5 0
+amr3Dchannel_w,10,SparseModesNet Pi3Net,3,5 0 4
+amr3Dchannel_w,10,SparseModesNet Pi3Net,4,5 0 4 8
+amr3Dchannel_w,10,SparseModesNet Pi3Net,5,5 0 4 8 9
+amr3Dchannel_w,10,SparseModesNet Pi3Net,6,5 0 4 8 9 6
+amr3Dchannel_w,10,SparseModesNet Pi3Net,7,5 0 4 8 9 6 1
+amr3Dchannel_w,10,SparseModesNet Pi3Net,8,5 0 4 8 9 6 1 7
+amr3Dchannel_w,10,SparseModesNet Pi3Net,9,5 0 4 8 9 6 1 7 2
+amr3Dchannel_w,10,SparseModesNet Pi3Net,10,5 0 4 8 9 6 1 7 2 3
+amr3Dchannel_w,20,SparseModesNet Pi3Net,1,12
+amr3Dchannel_w,20,SparseModesNet Pi3Net,2,12 15
+amr3Dchannel_w,20,SparseModesNet Pi3Net,3,12 15 19
+amr3Dchannel_w,20,SparseModesNet Pi3Net,4,12 15 19 13
+amr3Dchannel_w,20,SparseModesNet Pi3Net,5,12 15 19 13 17
+amr3Dchannel_w,20,SparseModesNet Pi3Net,6,12 15 19 13 17 10
+amr3Dchannel_w,20,SparseModesNet Pi3Net,7,12 15 19 13 17 10 5
+amr3Dchannel_w,20,SparseModesNet Pi3Net,8,12 15 19 13 17 10 5 7
+amr3Dchannel_w,20,SparseModesNet Pi3Net,9,12 15 19 13 17 10 5 7 14
+amr3Dchannel_w,20,SparseModesNet Pi3Net,10,12 15 19 13 17 10 5 7 14 3
+amr3Dchannel_w,50,SparseModesNet Pi3Net,1,45
+amr3Dchannel_w,50,SparseModesNet Pi3Net,2,45 27
+amr3Dchannel_w,50,SparseModesNet Pi3Net,3,45 27 48
+amr3Dchannel_w,50,SparseModesNet Pi3Net,4,45 27 48 44
+amr3Dchannel_w,50,SparseModesNet Pi3Net,5,45 27 48 44 33
+amr3Dchannel_w,50,SparseModesNet Pi3Net,6,45 27 48 44 33 28
+amr3Dchannel_w,50,SparseModesNet Pi3Net,7,45 27 48 44 33 28 26
+amr3Dchannel_w,50,SparseModesNet Pi3Net,8,45 27 48 44 33 28 26 43
+amr3Dchannel_w,50,SparseModesNet Pi3Net,9,45 27 48 44 33 28 26 43 47
+amr3Dchannel_w,50,SparseModesNet Pi3Net,10,45 27 48 44 33 28 26 43 47 14
+amr3Dchannel_w,80,SparseModesNet Pi3Net,1,0
+amr3Dchannel_w,80,SparseModesNet Pi3Net,2,0 50
+amr3Dchannel_w,80,SparseModesNet Pi3Net,3,0 50 44
+amr3Dchannel_w,80,SparseModesNet Pi3Net,4,0 50 44 54
+amr3Dchannel_w,80,SparseModesNet Pi3Net,5,0 50 44 54 47
+amr3Dchannel_w,80,SparseModesNet Pi3Net,6,0 50 44 54 47 51
+amr3Dchannel_w,80,SparseModesNet Pi3Net,7,0 50 44 54 47 51 22
+amr3Dchannel_w,80,SparseModesNet Pi3Net,8,0 50 44 54 47 51 22 35
+amr3Dchannel_w,80,SparseModesNet Pi3Net,9,0 50 44 54 47 51 22 35 43
+amr3Dchannel_w,80,SparseModesNet Pi3Net,10,0 50 44 54 47 51 22 35 43 18

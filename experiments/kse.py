@@ -106,6 +106,7 @@ if __name__ == "__main__":
     s = min(d, n)
     s = 100
     r = 15    
+    training_times = []
 
     # Create flow field plot for KSE (sanity check)
     if sanity_check:
@@ -158,9 +159,10 @@ if __name__ == "__main__":
     print("\n" + "="*60)
     print("GREEDY QUADRATIC MANIFOLD")
     
-    V_qm, W_qm, mu_qm, I_qm = quadmani_greedy(
-        X, r, s, 1e-15, np.array([], dtype=int))
+    V_qm, W_qm, mu_qm, I_qm, t_qm = quadmani_greedy(
+        X, r, s, 1e-15, np.array([], dtype=int), return_time=True)
     mu_qm = mu_qm.reshape(-1, 1)  
+    training_times.append(t_qm)
 
     # Print the selected modes
     print("Selected modes (I_qm):", I_qm)
@@ -175,9 +177,12 @@ if __name__ == "__main__":
 #%% #========================= Greedy Cubic Manifold ==========================#
     print("\n" + "="*60)
     print("GREEDY CUBIC MANIFOLD")
-    V_cm, W_cm, _, I_cm = quadmani_greedy(
+    V_cm, W_cm, _, I_cm, t_cm = quadmani_greedy(
         X, r, s, 1e-12, np.array([], dtype=int), 
-        feature_map=_make_cubic_mapping_jax_fixed(max_r=r))
+        feature_map=_make_cubic_mapping_jax_fixed(max_r=r), 
+        return_time=True)
+    training_times.append(t_cm)
+
     # Print the selected modes
     print("Selected modes (I_cm):", I_cm)
 
@@ -247,11 +252,15 @@ if __name__ == "__main__":
 
 
 #%% %======================== Training SparseModesNet =========================%
-    model_2, I_nn_2, omegas_2, path_history, re = smn.fit(X, config)
-    torch.save(model_2, "results/kse/sparsemodesnet_model_pi2net.pth")
+    model_2, I_nn_2, omegas_2, path_history, re, t_smn_2 = smn.fit(X, config, True)
+    # torch.save(model_2, "results/kse/sparsemodesnet_model_pi2net.pth")
     # np.save("results/kse/I_nn_pi2net.npy", I_nn_2)
     # np.save("results/kse/omegas_pi2net.npy", omegas_2)
-
+    training_times.append(t_smn_2)
+    print(
+        "Training parameters: ", 
+        sum(p.numel() for p in model_2.parameters() if p.requires_grad)
+    )
 
 #%% Or load models
     model_2 = torch.load("results/kse/sparsemodesnet_model_pi2net.pth", weights_only=False)
@@ -323,10 +332,25 @@ if __name__ == "__main__":
 
 
 #%% %======================== Training SparseModesNet =========================%
-    model_3, I_nn_3, omegas_3, path_history, re = smn.fit(X, config)
-    torch.save(model_3, "results/kse/sparsemodesnet_model_pi3net.pth")
-    np.save("results/kse/I_nn_pi3net.npy", I_nn_3)
-    np.save("results/kse/omegas_pi3net.npy", omegas_3)
+    model_3, I_nn_3, omegas_3, path_history, re, t_smn_3 = smn.fit(X, config, True)
+    # torch.save(model_3, "results/kse/sparsemodesnet_model_pi3net.pth")
+    # np.save("results/kse/I_nn_pi3net.npy", I_nn_3)
+    # np.save("results/kse/omegas_pi3net.npy", omegas_3)
+    training_times.append(t_smn_3)
+
+    #%%
+    print(
+        "Training parameters: ", 
+        sum(p.numel() for p in model_3.parameters() if p.requires_grad)
+    )
+
+#%% Save the training times 
+    np.savetxt(
+        "results/kse/training_times.csv",
+        np.array(training_times),
+        delimiter=",",
+        header="Greedy Quadratic, Greedy Cubic, SMN Pi2Net, SMN Pi3Net",
+    )
 
 #%% Or load models
     model_3 = torch.load("results/kse/sparsemodesnet_model_pi3net.pth", weights_only=False)

@@ -110,16 +110,18 @@ if __name__ == "__main__":
     s = 100
     r = 15
     p = int(r**2)
+    training_times = []
 
 #%% #======================= Greedy Quadratic Manifold ========================#
     print("\n" + "="*60)
     print("GREEDY QUADRATIC MANIFOLD")
     
-    V_qm, W_qm, mu_qm, I_qm = quadmani_greedy(
-        X, r, s, 1e-2, np.array([], dtype=int))
+    V_qm, W_qm, mu_qm, I_qm, t_qm = quadmani_greedy(
+        X, r, s, 1e-2, np.array([], dtype=int), return_time=True)
     mu_qm = mu_qm.reshape(-1, 1)  
+    training_times.append(t_qm)
 
-    # Print the selected modes
+    #%% Print the selected modes
     print("Selected modes (I_qm):", I_qm.sort())
     np.save("results/amr3Dchannel/u/I_qm.npy", I_qm)
     np.savez("results/amr3Dchannel/u/qm_svd.npz", V=V_qm, W=W_qm, mu=mu_qm)
@@ -135,11 +137,13 @@ if __name__ == "__main__":
 #%% #========================= Greedy Cubic Manifold ==========================#
     print("\n" + "="*60)
     print("GREEDY CUBIC MANIFOLD")
-    V_cm, W_cm, mu_cm, I_cm = quadmani_greedy(
+    V_cm, W_cm, mu_cm, I_cm, t_cm = quadmani_greedy(
         X, r, s, 1e-2, np.array([], dtype=int), 
-        feature_map=_make_cubic_mapping_jax_fixed(max_r=r))
+        feature_map=_make_cubic_mapping_jax_fixed(max_r=r),
+        return_time=True)
+    training_times.append(t_cm)
     
-    # Print the selected modes
+    #%% Print the selected modes
     print("Selected modes (I_cm):", I_cm)
     np.save("results/amr3Dchannel/u/I_cm.npy", I_cm)
     np.savez("results/amr3Dchannel/u/cm_svd.npz", V=V_cm, W=W_cm, mu=mu_cm)
@@ -207,10 +211,23 @@ if __name__ == "__main__":
 
 
 #%% %======================== Training SparseModesNet =========================%
-    model_3, I_nn_3, omegas_3, path_history, re = smn.fit(X, config)
-    torch.save(model_3, "results/amr3Dchannel/u/sparsemodesnet_model_pi3net.pth")
-    np.save("results/amr3Dchannel/u/I_nn_pi2net.npy", I_nn_3)
-    np.save("results/amr3Dchannel/u/omegas_pi2net.npy", omegas_3)
+    model_3, I_nn_3, omegas_3, path_history, re, t_smn_3 = smn.fit(X, config, True)
+    # torch.save(model_3, "results/amr3Dchannel/u/sparsemodesnet_model_pi3net.pth")
+    # np.save("results/amr3Dchannel/u/I_nn_pi2net.npy", I_nn_3)
+    # np.save("results/amr3Dchannel/u/omegas_pi2net.npy", omegas_3)
+    training_times.append(t_smn_3)
+    print(
+        "Training parameters: ", 
+        sum(p.numel() for p in model_3.parameters() if p.requires_grad)
+    )
+
+#%% Save the training times 
+    np.savetxt(
+        "results/amr3Dchannel/u/training_times.csv",
+        np.array(training_times),
+        delimiter=",",
+        header="Greedy Quadratic, Greedy Cubic, SMN Pi3Net",
+    )
 
 #%% %=======================Plot the omega evolutions =========================%
     smn.omega_evolve(omegas_3, I_nn_3, config.s, save=True, show=False,
@@ -975,4 +992,182 @@ if __name__ == "__main__":
     plt.close(fig)
 
 
-# %%
+#%% %==================== Different Version of Mode Fitting ===================%
+    from matplotlib import ticker
+    y_or_z_slice = 'y'
+
+    # Compute SVD for all datasets
+    U_orig, S_orig, _ = np.linalg.svd(X, full_matrices=False)
+    # U_qm, S_qm, _ = np.linalg.svd(X_qm_recon, full_matrices=False)
+    U_cm, S_cm, _ = np.linalg.svd(X_cm_recon, full_matrices=False)
+    U_sparse_3, S_sparse_3, _ = np.linalg.svd(X_sparse_recon_3, full_matrices=False)
+
+    # Order of modes to plot
+    n_modes = np.array([1, r, s-1, 299])
+
+    # Grid edges and slice dimensions
+    xlen = ds.shape[2]
+    if y_or_z_slice == 'y':
+        ylen = ds.shape[4]  # this is because of the y-slice
+        ext = [ds.x[0], ds.x[-1], ds.z[0], ds.z[-1]]
+    elif y_or_z_slice == 'z':
+        ylen = ds.shape[3]
+        ext = [ds.x[0], ds.x[-1], ds.y[0], ds.y[-1]]
+    else:
+        raise ValueError("y_or_z_slice must be either 'y' or 'z'.")
+
+    # ---- Manual layout in absolute inches ------------------------------------
+    # Every axis is placed explicitly so panels fill their boxes exactly and
+    # the colorbars match the panel height by construction (no dead space).
+    disp_aspect = 3.0                  # vertical stretch of the slice (as before)
+    panel_w = 4.0                      # panel width [in]
+    panel_h = panel_w * disp_aspect * (ext[3] - ext[2]) / (ext[1] - ext[0])
+    panel_h = min(panel_h, 0.62 * panel_w)   # safety clamp for squarer slices
+    wgap, inner_gap, group_gap = 0.1, 0.4, 0.50
+    lmarg, rmarg, tmarg, bmarg = 0.8, 0.2, 1.6, 0.5
+    cb_gap, cb_w = 0.15, 0.15
+
+    fig_w = lmarg + 3*panel_w + 2*wgap + cb_gap + cb_w + rmarg
+    fig_h = bmarg + 4*(2*panel_h + inner_gap) + 3*group_gap + tmarg
+    fig = plt.figure(figsize=(fig_w, fig_h))
+
+    def _add_ax(x, y, w, h):
+        """Add an axis at position (x, y) with size (w, h), all in inches."""
+        return fig.add_axes([x/fig_w, y/fig_h, w/fig_w, h/fig_h])
+
+    def _style_cbar(cb, symmetric, label=None):
+        """Few clean ticks; exponent under the bar; short side label."""
+        vmax = max(abs(v) for v in cb.mappable.get_clim())
+        e = int(np.floor(np.log10(vmax))) if vmax > 0 else 0
+        scale = 10.0 ** e
+        cb.ax.yaxis.set_major_locator(
+            ticker.MaxNLocator(nbins=4, symmetric=symmetric))
+        cb.ax.yaxis.set_major_formatter(
+            ticker.FuncFormatter(lambda v, pos, s=scale: f'{v/s:g}'))
+        cb.ax.tick_params(labelsize=20, length=5, width=1.0)
+        cb.outline.set_linewidth(0.8)
+        if e != 0:
+            cb.ax.text(1.8, 1.25, rf'$\times\,10^{{{e}}}$',
+                       transform=cb.ax.transAxes, ha='center', va='top',
+                       fontsize=18)
+        if label:
+            cb.set_label(label, fontsize=24, labelpad=7)
+
+    col_x = [lmarg + j*(panel_w + wgap) for j in range(3)]
+    cb_x = lmarg + 3*panel_w + 2*wgap + cb_gap
+
+    for (i, md) in enumerate(n_modes):
+        # Row positions (from the top of the figure)
+        y_recon = fig_h - tmarg - i*(2*panel_h + inner_gap + group_gap) - panel_h
+        y_err = y_recon - inner_gap - panel_h
+
+        ax_orig = _add_ax(col_x[0], y_recon, panel_w, panel_h)      # Original
+        ax_cm = _add_ax(col_x[1], y_recon, panel_w, panel_h)        # GreedyCM
+        ax_sparse_3 = _add_ax(col_x[2], y_recon, panel_w, panel_h)  # Pi3Net
+        cax_recon = _add_ax(cb_x, y_recon, cb_w, panel_h)
+        ax_err_cm = _add_ax(col_x[1], y_err, panel_w, panel_h)      # CM error
+        ax_err_sparse_3 = _add_ax(col_x[2], y_err, panel_w, panel_h)
+        cax_err = _add_ax(cb_x, y_err, cb_w, panel_h)
+
+        # Get the original mode as reference
+        mode_orig = U_orig[:, md]
+        # mode_qm = U_qm[:, md]
+        mode_cm = U_cm[:, md]
+        mode_sparse_3 = U_sparse_3[:, md]
+
+        # Fix sign flips by checking correlation with original mode
+        # If correlation is negative, flip the sign
+        # if np.corrcoef(mode_orig, mode_qm)[0, 1] < 0:
+        #     mode_qm = -mode_qm
+
+        if np.corrcoef(mode_orig, mode_cm)[0, 1] < 0:
+            mode_cm = -mode_cm
+
+        if np.corrcoef(mode_orig, mode_sparse_3)[0, 1] < 0:
+            mode_sparse_3 = -mode_sparse_3
+
+        # Reshape modes into 2D for plotting
+        mode_orig = mode_orig.reshape((xlen, ylen), order='C')
+        # mode_qm = mode_qm.reshape((xlen, ylen), order='C')
+        mode_cm = mode_cm.reshape((xlen, ylen), order='C')
+        mode_sparse_3 = mode_sparse_3.reshape((xlen, ylen), order='C')
+
+        # Pointwise absolute errors w.r.t. the original mode
+        err_cm = np.abs(mode_cm - mode_orig)
+        err_sparse_3 = np.abs(mode_sparse_3 - mode_orig)
+
+        # Symmetric color scale shared across the three panels (white = 0)
+        recon_vmax = max(np.abs(mode_orig).max(), np.abs(mode_cm).max(),
+                         np.abs(mode_sparse_3).max())
+        # Shared error scale across the two methods
+        err_vmax = max(err_cm.max(), err_sparse_3.max())
+
+        # Mode label placed at the left end, spanning the two rows
+        if md == r:
+            title_add_str = rf'Mode {md+1} = r+1'
+        elif md < r+1:
+            title_add_str = rf'Mode {md+1}'
+        elif md == s-1:
+            title_add_str = rf'Mode {md+1} = s'
+        else:
+            title_add_str = rf'Mode {md+1}'
+        mode_label = title_add_str + '\n' + rf'$\sigma = {S_orig[md]:.2e}$'
+
+        # --- Reconstruction row ---
+        im1 = ax_orig.imshow(
+            mode_orig.T, cmap='RdBu_r', origin='lower', extent=ext,
+            aspect='auto', vmin=-recon_vmax, vmax=recon_vmax)
+        ax_cm.imshow(
+            mode_cm.T, cmap='RdBu_r', origin='lower', extent=ext,
+            aspect='auto', vmin=-recon_vmax, vmax=recon_vmax)
+        ax_sparse_3.imshow(
+            mode_sparse_3.T, cmap='RdBu_r', origin='lower', extent=ext,
+            aspect='auto', vmin=-recon_vmax, vmax=recon_vmax)
+        for ax in (ax_orig, ax_cm, ax_sparse_3):
+            ax.set_xticks([])
+            ax.set_yticks([])
+
+        # Column titles only on the very first row
+        if i == 0:
+            ax_orig.set_title('Original Data', fontsize=28, pad=12)
+            ax_cm.set_title('GreedyCM', fontsize=28, pad=12)
+            ax_sparse_3.set_title(
+                r'SparseModesNet $\Pi_3$-Net', fontsize=28, pad=12)
+
+        cb_recon = fig.colorbar(im1, cax=cax_recon)
+        _style_cbar(cb_recon, symmetric=True)
+
+        # --- Error row (min-max scale shared across the two methods) ---
+        im4 = ax_err_cm.imshow(
+            err_cm.T, cmap='viridis', origin='lower', extent=ext,
+            aspect='auto', vmin=0.0, vmax=err_vmax)
+        ax_err_sparse_3.imshow(
+            err_sparse_3.T, cmap='viridis', origin='lower', extent=ext,
+            aspect='auto', vmin=0.0, vmax=err_vmax)
+        for ax in (ax_err_cm, ax_err_sparse_3):
+            ax.set_xticks([])
+            ax.set_yticks([])
+
+        cb_err = fig.colorbar(im4, cax=cax_err)
+        _style_cbar(cb_err, symmetric=False, label='error')
+
+        # Mode number + singular value at the left end, spanning both rows
+        y_center = 0.5 * ((y_recon + panel_h) + y_err)
+        fig.text(0.45*lmarg/fig_w, y_center/fig_h, mode_label, rotation=90,
+                 ha='center', va='center', fontsize=26)
+
+    if y_or_z_slice == 'y':
+        fig.suptitle(
+            r'Spanwise Sliced Streamwise Velocity POD Mode Reconstruction Comparison',
+            fontsize=32, y=(fig_h - 0.55)/fig_h)
+    else:
+        fig.suptitle(
+            r'Wall-Normal Sliced Streamwise Velocity POD Mode Reconstruction Comparison',
+            fontsize=32, y=(fig_h - 0.55)/fig_h)
+    plt.savefig(
+        'figures/amr3Dchannel/u/u_spatial_modes_comparison_error.pdf',
+        dpi=300, bbox_inches='tight'
+    )
+    plt.show()
+    plt.close(fig)
+

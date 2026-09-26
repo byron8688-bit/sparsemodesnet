@@ -1,0 +1,24 @@
+% Requires \usepackage{booktabs}
+\begin{table}[htbp]
+  \centering
+  \caption{Modes selected by SparseModesNet for the linear transport problem for varying candidate pool sizes $s$ (mode indices are one-based; modes are listed in the order of selection, and for a reduced dimension $r \le 10$ the first $r$ listed modes are used).}
+  \label{tab:sensitivity_modes_pulse}
+  \small
+  \begin{tabular}{cll}
+    \toprule
+    $s$ & Method & Selected modes (in order of selection) \\
+    \midrule
+    $10$ & $\Pi_2$-Net & 6, 1, 5, 9, 8, 2, 10, 7, 4, 3 \\
+     & $\Pi_3$-Net & 2, 6, 8, 1, 5, 3, 10, 9, 7, 4 \\
+    \midrule
+    $20$ & $\Pi_2$-Net & 1, 3, 5, 7, 9, 11, 13, 15, 18, 20 \\
+     & $\Pi_3$-Net & 20, 17, 19, 13, 12, 11, 16, 14, 18, 10 \\
+    \midrule
+    $50$ & $\Pi_2$-Net & 1, 3, 5, 7, 11, 13, 15, 31, 27, 19 \\
+     & $\Pi_3$-Net & 1, 3, 5, 11, 35, 15, 17, 9, 7, 19 \\
+    \midrule
+    $80$ & $\Pi_2$-Net & 1, 3, 7, 9, 11, 15, 17, 31, 33, 29 \\
+     & $\Pi_3$-Net & 1, 3, 5, 7, 9, 11, 13, 17, 25, 31 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

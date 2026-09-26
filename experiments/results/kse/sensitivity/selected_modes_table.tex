@@ -1,0 +1,24 @@
+% Requires \usepackage{booktabs}
+\begin{table}[htbp]
+  \centering
+  \caption{Modes selected by SparseModesNet for the Kuramoto--Sivashinsky problem for varying candidate pool sizes $s$ (mode indices are one-based; modes are listed in the order of selection, and for a reduced dimension $r \le 10$ the first $r$ listed modes are used).}
+  \label{tab:sensitivity_modes_kse}
+  \small
+  \begin{tabular}{cll}
+    \toprule
+    $s$ & Method & Selected modes (in order of selection) \\
+    \midrule
+    $10$ & $\Pi_2$-Net & 1, 2, 8, 6, 3, 5, 10, 9, 7, 4 \\
+     & $\Pi_3$-Net & 1, 8, 2, 6, 5, 3, 10, 9, 7, 4 \\
+    \midrule
+    $20$ & $\Pi_2$-Net & 20, 19, 17, 18, 16, 14, 15, 13, 8, 11 \\
+     & $\Pi_3$-Net & 20, 19, 17, 18, 16, 14, 13, 10, 8, 9 \\
+    \midrule
+    $50$ & $\Pi_2$-Net & 1, 11, 45, 14, 20, 12, 10, 3, 27, 48 \\
+     & $\Pi_3$-Net & 1, 11, 12, 14, 20, 10, 35, 3, 31, 15 \\
+    \midrule
+    $80$ & $\Pi_2$-Net & 45, 68, 38, 63, 54, 49, 50, 40, 42, 62 \\
+     & $\Pi_3$-Net & 55, 68, 38, 69, 67, 52, 48, 75, 63, 64 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

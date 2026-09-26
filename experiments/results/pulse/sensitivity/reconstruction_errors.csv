@@ -1,0 +1,281 @@
+experiment,s,r,method,relative_reconstruction_error
+pulse,10,1,greedy-QM,0.9127130362288647
+pulse,10,2,greedy-QM,0.8007377612110342
+pulse,10,3,greedy-QM,0.6591894403332079
+pulse,10,4,greedy-QM,0.5606806956451824
+pulse,10,5,greedy-QM,0.4442722458131319
+pulse,10,6,greedy-QM,0.27481972996805837
+pulse,10,7,greedy-QM,0.15395660973956268
+pulse,10,8,greedy-QM,0.10627069040115839
+pulse,10,9,greedy-QM,0.046572117611312504
+pulse,10,10,greedy-QM,0.02789795502391371
+pulse,10,1,greedy-CM,0.9199188019398266
+pulse,10,2,greedy-CM,0.8205767749694154
+pulse,10,3,greedy-CM,0.6064890148840681
+pulse,10,4,greedy-CM,0.2832821696869078
+pulse,10,5,greedy-CM,0.11557625911160659
+pulse,10,6,greedy-CM,0.01170350919912608
+pulse,10,7,greedy-CM,0.0015179191028888016
+pulse,10,8,greedy-CM,0.0017336745130514721
+pulse,10,9,greedy-CM,8.065416489856502e-05
+pulse,10,10,greedy-CM,1.3365385601141829e-05
+pulse,10,1,POD (leading-r),0.9621065399615301
+pulse,10,2,POD (leading-r),0.9231537859049135
+pulse,10,3,POD (leading-r),0.8833328841824981
+pulse,10,4,POD (leading-r),0.842846613179725
+pulse,10,5,POD (leading-r),0.8019064845775058
+pulse,10,6,POD (leading-r),0.7607297313021727
+pulse,10,7,POD (leading-r),0.7195362576292523
+pulse,10,8,POD (leading-r),0.6785456219023096
+pulse,10,9,POD (leading-r),0.637974105446489
+pulse,10,10,POD (leading-r),0.5980319021416812
+pulse,10,1,SparseModesNet Pi2Net (selected),0.9022699408323868
+pulse,10,2,SparseModesNet Pi2Net (selected),0.7929681880417971
+pulse,10,3,SparseModesNet Pi2Net (selected),0.6406047542569215
+pulse,10,4,SparseModesNet Pi2Net (selected),0.5473621891619375
+pulse,10,5,SparseModesNet Pi2Net (selected),0.28112143307880094
+pulse,10,6,SparseModesNet Pi2Net (selected),0.21894629968662496
+pulse,10,7,SparseModesNet Pi2Net (selected),0.11215772895729889
+pulse,10,8,SparseModesNet Pi2Net (selected),0.04758961598343293
+pulse,10,9,SparseModesNet Pi2Net (selected),0.009389623118696415
+pulse,10,10,SparseModesNet Pi2Net (selected),0.0041836479345280396
+pulse,10,1,SparseModesNet Pi3Net (selected),0.98746850660382
+pulse,10,2,SparseModesNet Pi3Net (selected),0.7950715165595922
+pulse,10,3,SparseModesNet Pi3Net (selected),0.5499341639628044
+pulse,10,4,SparseModesNet Pi3Net (selected),0.1986203536920422
+pulse,10,5,SparseModesNet Pi3Net (selected),0.019960961274228518
+pulse,10,6,SparseModesNet Pi3Net (selected),0.00022980120959564048
+pulse,10,7,SparseModesNet Pi3Net (selected),1.3747446913244237e-06
+pulse,10,8,SparseModesNet Pi3Net (selected),1.6174155085754733e-07
+pulse,10,9,SparseModesNet Pi3Net (selected),9.699417327304592e-08
+pulse,10,10,SparseModesNet Pi3Net (selected),9.148901851770683e-08
+pulse,10,1,SparseModesNet Pi2Net (leading-r),0.8769694620712029
+pulse,10,2,SparseModesNet Pi2Net (leading-r),0.7760184422133767
+pulse,10,3,SparseModesNet Pi2Net (leading-r),0.6359532246615037
+pulse,10,4,SparseModesNet Pi2Net (leading-r),0.5328025250595103
+pulse,10,5,SparseModesNet Pi2Net (leading-r),0.36370220922846425
+pulse,10,6,SparseModesNet Pi2Net (leading-r),0.25548385139264274
+pulse,10,7,SparseModesNet Pi2Net (leading-r),0.14890353592880284
+pulse,10,8,SparseModesNet Pi2Net (leading-r),0.04557947994837106
+pulse,10,9,SparseModesNet Pi2Net (leading-r),0.017522804813892366
+pulse,10,10,SparseModesNet Pi2Net (leading-r),0.004587662385804413
+pulse,10,1,SparseModesNet Pi3Net (leading-r),0.8798658797338796
+pulse,10,2,SparseModesNet Pi3Net (leading-r),0.666323432230268
+pulse,10,3,SparseModesNet Pi3Net (leading-r),0.4670736629672199
+pulse,10,4,SparseModesNet Pi3Net (leading-r),0.2757567944455841
+pulse,10,5,SparseModesNet Pi3Net (leading-r),0.010408842733580375
+pulse,10,6,SparseModesNet Pi3Net (leading-r),0.0009574151205826769
+pulse,10,7,SparseModesNet Pi3Net (leading-r),5.681230727712561e-05
+pulse,10,8,SparseModesNet Pi3Net (leading-r),4.897241546541646e-06
+pulse,10,9,SparseModesNet Pi3Net (leading-r),6.007821539258333e-07
+pulse,10,10,SparseModesNet Pi3Net (leading-r),1.0294944240281799e-07
+pulse,20,1,greedy-QM,0.9127130362288647
+pulse,20,2,greedy-QM,0.8007377612110342
+pulse,20,3,greedy-QM,0.6591894403332079
+pulse,20,4,greedy-QM,0.5420811486403371
+pulse,20,5,greedy-QM,0.4213491221932026
+pulse,20,6,greedy-QM,0.2834600146670411
+pulse,20,7,greedy-QM,0.14450423189686898
+pulse,20,8,greedy-QM,0.0885740934432355
+pulse,20,9,greedy-QM,0.05306047439309289
+pulse,20,10,greedy-QM,0.010369047010644164
+pulse,20,1,greedy-CM,0.9199188019398266
+pulse,20,2,greedy-CM,0.8199252448883809
+pulse,20,3,greedy-CM,0.6064890148840681
+pulse,20,4,greedy-CM,0.2680530585067388
+pulse,20,5,greedy-CM,0.09229694033541722
+pulse,20,6,greedy-CM,0.009826485348523553
+pulse,20,7,greedy-CM,0.0006788513980515344
+pulse,20,8,greedy-CM,1.3164617522644147e-05
+pulse,20,9,greedy-CM,4.5375080178822694e-06
+pulse,20,10,greedy-CM,1.5276359491616652e-07
+pulse,20,1,POD (leading-r),0.9621065399615301
+pulse,20,2,POD (leading-r),0.9231537859049135
+pulse,20,3,POD (leading-r),0.8833328841824981
+pulse,20,4,POD (leading-r),0.842846613179725
+pulse,20,5,POD (leading-r),0.8019064845775058
+pulse,20,6,POD (leading-r),0.7607297313021727
+pulse,20,7,POD (leading-r),0.7195362576292523
+pulse,20,8,POD (leading-r),0.6785456219023096
+pulse,20,9,POD (leading-r),0.637974105446489
+pulse,20,10,POD (leading-r),0.5980319021416812
+pulse,20,1,SparseModesNet Pi2Net (selected),0.8788128881263919
+pulse,20,2,SparseModesNet Pi2Net (selected),0.7982011159813499
+pulse,20,3,SparseModesNet Pi2Net (selected),0.7140528778013481
+pulse,20,4,SparseModesNet Pi2Net (selected),0.5159566227394673
+pulse,20,5,SparseModesNet Pi2Net (selected),0.3494820054888881
+pulse,20,6,SparseModesNet Pi2Net (selected),0.20119508102107506
+pulse,20,7,SparseModesNet Pi2Net (selected),0.09401380428881351
+pulse,20,8,SparseModesNet Pi2Net (selected),0.044050947271237616
+pulse,20,9,SparseModesNet Pi2Net (selected),0.011543860057822493
+pulse,20,10,SparseModesNet Pi2Net (selected),0.0009476488156814748
+pulse,20,1,SparseModesNet Pi3Net (selected),0.9601841595715831
+pulse,20,2,SparseModesNet Pi3Net (selected),0.9348136262068768
+pulse,20,3,SparseModesNet Pi3Net (selected),0.8803828401877276
+pulse,20,4,SparseModesNet Pi3Net (selected),0.6954602109328925
+pulse,20,5,SparseModesNet Pi3Net (selected),0.3818035979193649
+pulse,20,6,SparseModesNet Pi3Net (selected),7.265178408524655e-05
+pulse,20,7,SparseModesNet Pi3Net (selected),2.0463509684890197e-08
+pulse,20,8,SparseModesNet Pi3Net (selected),7.327573475833257e-10
+pulse,20,9,SparseModesNet Pi3Net (selected),3.162719409832869e-10
+pulse,20,10,SparseModesNet Pi3Net (selected),7.724522623718829e-11
+pulse,20,1,SparseModesNet Pi2Net (leading-r),0.8769694620712029
+pulse,20,2,SparseModesNet Pi2Net (leading-r),0.7760184422133767
+pulse,20,3,SparseModesNet Pi2Net (leading-r),0.6359532246615037
+pulse,20,4,SparseModesNet Pi2Net (leading-r),0.5328025250595103
+pulse,20,5,SparseModesNet Pi2Net (leading-r),0.36370220922846425
+pulse,20,6,SparseModesNet Pi2Net (leading-r),0.25548385139264274
+pulse,20,7,SparseModesNet Pi2Net (leading-r),0.14890353592880284
+pulse,20,8,SparseModesNet Pi2Net (leading-r),0.04557947994837106
+pulse,20,9,SparseModesNet Pi2Net (leading-r),0.017522804813892366
+pulse,20,10,SparseModesNet Pi2Net (leading-r),0.004587662385804413
+pulse,20,1,SparseModesNet Pi3Net (leading-r),0.8798658797338796
+pulse,20,2,SparseModesNet Pi3Net (leading-r),0.666323432230268
+pulse,20,3,SparseModesNet Pi3Net (leading-r),0.4670736629672199
+pulse,20,4,SparseModesNet Pi3Net (leading-r),0.2757567944455841
+pulse,20,5,SparseModesNet Pi3Net (leading-r),0.010408842733580375
+pulse,20,6,SparseModesNet Pi3Net (leading-r),0.0009574151205826769
+pulse,20,7,SparseModesNet Pi3Net (leading-r),5.681230727712561e-05
+pulse,20,8,SparseModesNet Pi3Net (leading-r),4.897241546541646e-06
+pulse,20,9,SparseModesNet Pi3Net (leading-r),6.007821539258333e-07
+pulse,20,10,SparseModesNet Pi3Net (leading-r),1.0294944240281799e-07
+pulse,50,1,greedy-QM,0.9127130362288647
+pulse,50,2,greedy-QM,0.8007377612110342
+pulse,50,3,greedy-QM,0.6591894403332079
+pulse,50,4,greedy-QM,0.5412129513224224
+pulse,50,5,greedy-QM,0.4126824080748384
+pulse,50,6,greedy-QM,0.2766218135801471
+pulse,50,7,greedy-QM,0.14092844688825198
+pulse,50,8,greedy-QM,0.055973235498695206
+pulse,50,9,greedy-QM,0.014167387068159138
+pulse,50,10,greedy-QM,0.002945521410444885
+pulse,50,1,greedy-CM,0.9199188019398266
+pulse,50,2,greedy-CM,0.8199252448883809
+pulse,50,3,greedy-CM,0.6064890148840681
+pulse,50,4,greedy-CM,0.2680530585067388
+pulse,50,5,greedy-CM,0.05980715900057684
+pulse,50,6,greedy-CM,0.0029568204012622506
+pulse,50,7,greedy-CM,4.445147816679329e-05
+pulse,50,8,greedy-CM,2.5839472150960894e-08
+pulse,50,9,greedy-CM,2.224148937689616e-09
+pulse,50,10,greedy-CM,2.13767439892331e-10
+pulse,50,1,POD (leading-r),0.9621065399615301
+pulse,50,2,POD (leading-r),0.9231537859049135
+pulse,50,3,POD (leading-r),0.8833328841824981
+pulse,50,4,POD (leading-r),0.842846613179725
+pulse,50,5,POD (leading-r),0.8019064845775058
+pulse,50,6,POD (leading-r),0.7607297313021727
+pulse,50,7,POD (leading-r),0.7195362576292523
+pulse,50,8,POD (leading-r),0.6785456219023096
+pulse,50,9,POD (leading-r),0.637974105446489
+pulse,50,10,POD (leading-r),0.5980319021416812
+pulse,50,1,SparseModesNet Pi2Net (selected),0.8828098528165055
+pulse,50,2,SparseModesNet Pi2Net (selected),0.8209533654290762
+pulse,50,3,SparseModesNet Pi2Net (selected),0.6941600663092149
+pulse,50,4,SparseModesNet Pi2Net (selected),0.5186986898181535
+pulse,50,5,SparseModesNet Pi2Net (selected),0.36288040946332767
+pulse,50,6,SparseModesNet Pi2Net (selected),0.2513404837579278
+pulse,50,7,SparseModesNet Pi2Net (selected),0.08417429253944066
+pulse,50,8,SparseModesNet Pi2Net (selected),0.045787894471447745
+pulse,50,9,SparseModesNet Pi2Net (selected),0.009119277197256638
+pulse,50,10,SparseModesNet Pi2Net (selected),0.0008030446334133029
+pulse,50,1,SparseModesNet Pi3Net (selected),0.8792280257461141
+pulse,50,2,SparseModesNet Pi3Net (selected),0.8616978743823418
+pulse,50,3,SparseModesNet Pi3Net (selected),0.472381317475756
+pulse,50,4,SparseModesNet Pi3Net (selected),0.2651041488115282
+pulse,50,5,SparseModesNet Pi3Net (selected),0.09749312300441454
+pulse,50,6,SparseModesNet Pi3Net (selected),0.0001507499635027669
+pulse,50,7,SparseModesNet Pi3Net (selected),7.962664291149553e-08
+pulse,50,8,SparseModesNet Pi3Net (selected),3.814672174037883e-09
+pulse,50,9,SparseModesNet Pi3Net (selected),1.6348661788903557e-09
+pulse,50,10,SparseModesNet Pi3Net (selected),1.6031656317266163e-10
+pulse,50,1,SparseModesNet Pi2Net (leading-r),0.8769694620712029
+pulse,50,2,SparseModesNet Pi2Net (leading-r),0.7760184422133767
+pulse,50,3,SparseModesNet Pi2Net (leading-r),0.6359532246615037
+pulse,50,4,SparseModesNet Pi2Net (leading-r),0.5328025250595103
+pulse,50,5,SparseModesNet Pi2Net (leading-r),0.36370220922846425
+pulse,50,6,SparseModesNet Pi2Net (leading-r),0.25548385139264274
+pulse,50,7,SparseModesNet Pi2Net (leading-r),0.14890353592880284
+pulse,50,8,SparseModesNet Pi2Net (leading-r),0.04557947994837106
+pulse,50,9,SparseModesNet Pi2Net (leading-r),0.017522804813892366
+pulse,50,10,SparseModesNet Pi2Net (leading-r),0.004587662385804413
+pulse,50,1,SparseModesNet Pi3Net (leading-r),0.8798658797338796
+pulse,50,2,SparseModesNet Pi3Net (leading-r),0.666323432230268
+pulse,50,3,SparseModesNet Pi3Net (leading-r),0.4670736629672199
+pulse,50,4,SparseModesNet Pi3Net (leading-r),0.2757567944455841
+pulse,50,5,SparseModesNet Pi3Net (leading-r),0.010408842733580375
+pulse,50,6,SparseModesNet Pi3Net (leading-r),0.0009574151205826769
+pulse,50,7,SparseModesNet Pi3Net (leading-r),5.681230727712561e-05
+pulse,50,8,SparseModesNet Pi3Net (leading-r),4.897241546541646e-06
+pulse,50,9,SparseModesNet Pi3Net (leading-r),6.007821539258333e-07
+pulse,50,10,SparseModesNet Pi3Net (leading-r),1.0294944240281799e-07
+pulse,80,1,greedy-QM,0.9127130362288647
+pulse,80,2,greedy-QM,0.8007377612110342
+pulse,80,3,greedy-QM,0.6591894403332079
+pulse,80,4,greedy-QM,0.5412129513224224
+pulse,80,5,greedy-QM,0.4126824080748384
+pulse,80,6,greedy-QM,0.2766218135801471
+pulse,80,7,greedy-QM,0.14092844688825198
+pulse,80,8,greedy-QM,0.055973235498695206
+pulse,80,9,greedy-QM,0.014167387068159138
+pulse,80,10,greedy-QM,0.002945521410444885
+pulse,80,1,greedy-CM,0.9199188019398266
+pulse,80,2,greedy-CM,0.8199252448883809
+pulse,80,3,greedy-CM,0.6064890148840681
+pulse,80,4,greedy-CM,0.2680530585067388
+pulse,80,5,greedy-CM,0.05980715900057684
+pulse,80,6,greedy-CM,0.0029568204012622506
+pulse,80,7,greedy-CM,8.338393986699946e-06
+pulse,80,8,greedy-CM,6.028440943017008e-08
+pulse,80,9,greedy-CM,4.703421602104867e-10
+pulse,80,10,greedy-CM,2.091364945418425e-11
+pulse,80,1,POD (leading-r),0.9621065399615301
+pulse,80,2,POD (leading-r),0.9231537859049135
+pulse,80,3,POD (leading-r),0.8833328841824981
+pulse,80,4,POD (leading-r),0.842846613179725
+pulse,80,5,POD (leading-r),0.8019064845775058
+pulse,80,6,POD (leading-r),0.7607297313021727
+pulse,80,7,POD (leading-r),0.7195362576292523
+pulse,80,8,POD (leading-r),0.6785456219023096
+pulse,80,9,POD (leading-r),0.637974105446489
+pulse,80,10,POD (leading-r),0.5980319021416812
+pulse,80,1,SparseModesNet Pi2Net (selected),0.8829380056736594
+pulse,80,2,SparseModesNet Pi2Net (selected),0.8517659391236889
+pulse,80,3,SparseModesNet Pi2Net (selected),0.7105390119233816
+pulse,80,4,SparseModesNet Pi2Net (selected),0.5818053866820485
+pulse,80,5,SparseModesNet Pi2Net (selected),0.40049873573507316
+pulse,80,6,SparseModesNet Pi2Net (selected),0.2386699525215158
+pulse,80,7,SparseModesNet Pi2Net (selected),0.09509264902854206
+pulse,80,8,SparseModesNet Pi2Net (selected),0.03323256528024022
+pulse,80,9,SparseModesNet Pi2Net (selected),0.012147365045005304
+pulse,80,10,SparseModesNet Pi2Net (selected),0.0014391623822526667
+pulse,80,1,SparseModesNet Pi3Net (selected),0.8828079674711423
+pulse,80,2,SparseModesNet Pi3Net (selected),0.7677033613277572
+pulse,80,3,SparseModesNet Pi3Net (selected),0.4382059418925515
+pulse,80,4,SparseModesNet Pi3Net (selected),0.221765593647869
+pulse,80,5,SparseModesNet Pi3Net (selected),0.0343742383147247
+pulse,80,6,SparseModesNet Pi3Net (selected),0.00016659213199642165
+pulse,80,7,SparseModesNet Pi3Net (selected),3.712822575070326e-06
+pulse,80,8,SparseModesNet Pi3Net (selected),1.8732028365807528e-07
+pulse,80,9,SparseModesNet Pi3Net (selected),3.9525949552625245e-09
+pulse,80,10,SparseModesNet Pi3Net (selected),1.5864567195914981e-10
+pulse,80,1,SparseModesNet Pi2Net (leading-r),0.8769694620712029
+pulse,80,2,SparseModesNet Pi2Net (leading-r),0.7760184422133767
+pulse,80,3,SparseModesNet Pi2Net (leading-r),0.6359532246615037
+pulse,80,4,SparseModesNet Pi2Net (leading-r),0.5328025250595103
+pulse,80,5,SparseModesNet Pi2Net (leading-r),0.36370220922846425
+pulse,80,6,SparseModesNet Pi2Net (leading-r),0.25548385139264274
+pulse,80,7,SparseModesNet Pi2Net (leading-r),0.14890353592880284
+pulse,80,8,SparseModesNet Pi2Net (leading-r),0.04557947994837106
+pulse,80,9,SparseModesNet Pi2Net (leading-r),0.017522804813892366
+pulse,80,10,SparseModesNet Pi2Net (leading-r),0.004587662385804413
+pulse,80,1,SparseModesNet Pi3Net (leading-r),0.8798658797338796
+pulse,80,2,SparseModesNet Pi3Net (leading-r),0.666323432230268
+pulse,80,3,SparseModesNet Pi3Net (leading-r),0.4670736629672199
+pulse,80,4,SparseModesNet Pi3Net (leading-r),0.2757567944455841
+pulse,80,5,SparseModesNet Pi3Net (leading-r),0.010408842733580375
+pulse,80,6,SparseModesNet Pi3Net (leading-r),0.0009574151205826769
+pulse,80,7,SparseModesNet Pi3Net (leading-r),5.681230727712561e-05
+pulse,80,8,SparseModesNet Pi3Net (leading-r),4.897241546541646e-06
+pulse,80,9,SparseModesNet Pi3Net (leading-r),6.007821539258333e-07
+pulse,80,10,SparseModesNet Pi3Net (leading-r),1.0294944240281799e-07

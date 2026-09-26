@@ -1,0 +1,201 @@
+experiment,s,r,method,relative_reconstruction_error
+amr3Dchannel_w,10,1,greedy-QM,0.9810642984463568
+amr3Dchannel_w,10,2,greedy-QM,0.9614353430792459
+amr3Dchannel_w,10,3,greedy-QM,0.9391072867509997
+amr3Dchannel_w,10,4,greedy-QM,0.9138133668757616
+amr3Dchannel_w,10,5,greedy-QM,0.8851353810478596
+amr3Dchannel_w,10,6,greedy-QM,0.8533897113412071
+amr3Dchannel_w,10,7,greedy-QM,0.8176639388393956
+amr3Dchannel_w,10,8,greedy-QM,0.7793761545675553
+amr3Dchannel_w,10,9,greedy-QM,0.738920899929878
+amr3Dchannel_w,10,10,greedy-QM,0.6921263289806039
+amr3Dchannel_w,10,1,greedy-CM,0.9824813439914121
+amr3Dchannel_w,10,2,greedy-CM,0.9637139879007982
+amr3Dchannel_w,10,3,greedy-CM,0.9354790735320407
+amr3Dchannel_w,10,4,greedy-CM,0.8892469449903554
+amr3Dchannel_w,10,5,greedy-CM,0.8262655581496663
+amr3Dchannel_w,10,6,greedy-CM,0.7292680234170374
+amr3Dchannel_w,10,7,greedy-CM,0.5976677334141596
+amr3Dchannel_w,10,8,greedy-CM,0.4005883382898064
+amr3Dchannel_w,10,9,greedy-CM,0.27580086313760327
+amr3Dchannel_w,10,10,greedy-CM,0.20335114588019473
+amr3Dchannel_w,10,1,POD (leading-r),0.9951993496356561
+amr3Dchannel_w,10,2,POD (leading-r),0.9820160474454583
+amr3Dchannel_w,10,3,POD (leading-r),0.9688246427831998
+amr3Dchannel_w,10,4,POD (leading-r),0.9584962557683787
+amr3Dchannel_w,10,5,POD (leading-r),0.9477763229185021
+amr3Dchannel_w,10,6,POD (leading-r),0.9370809222819164
+amr3Dchannel_w,10,7,POD (leading-r),0.9279522376977927
+amr3Dchannel_w,10,8,POD (leading-r),0.9188191951491865
+amr3Dchannel_w,10,9,POD (leading-r),0.908998114813557
+amr3Dchannel_w,10,10,POD (leading-r),0.9010330380345517
+amr3Dchannel_w,10,1,SparseModesNet Pi3Net (selected),0.8894517101779964
+amr3Dchannel_w,10,2,SparseModesNet Pi3Net (selected),0.7195414084544428
+amr3Dchannel_w,10,3,SparseModesNet Pi3Net (selected),0.6836352814451324
+amr3Dchannel_w,10,4,SparseModesNet Pi3Net (selected),0.6414419821382477
+amr3Dchannel_w,10,5,SparseModesNet Pi3Net (selected),0.5874174882391131
+amr3Dchannel_w,10,6,SparseModesNet Pi3Net (selected),0.48977689809621344
+amr3Dchannel_w,10,7,SparseModesNet Pi3Net (selected),0.362570195108894
+amr3Dchannel_w,10,8,SparseModesNet Pi3Net (selected),0.2091086349932954
+amr3Dchannel_w,10,9,SparseModesNet Pi3Net (selected),0.13519391198871833
+amr3Dchannel_w,10,10,SparseModesNet Pi3Net (selected),0.08990322071705036
+amr3Dchannel_w,10,1,SparseModesNet Pi3Net (leading-r),0.7878845212386695
+amr3Dchannel_w,10,2,SparseModesNet Pi3Net (leading-r),0.7646933269330206
+amr3Dchannel_w,10,3,SparseModesNet Pi3Net (leading-r),0.7299720996793878
+amr3Dchannel_w,10,4,SparseModesNet Pi3Net (leading-r),0.6798283424361592
+amr3Dchannel_w,10,5,SparseModesNet Pi3Net (leading-r),0.6070971910310583
+amr3Dchannel_w,10,6,SparseModesNet Pi3Net (leading-r),0.48701053619245693
+amr3Dchannel_w,10,7,SparseModesNet Pi3Net (leading-r),0.3430445118246474
+amr3Dchannel_w,10,8,SparseModesNet Pi3Net (leading-r),0.23044023344132047
+amr3Dchannel_w,10,9,SparseModesNet Pi3Net (leading-r),0.15117990835177275
+amr3Dchannel_w,10,10,SparseModesNet Pi3Net (leading-r),0.0874957330794791
+amr3Dchannel_w,20,1,greedy-QM,0.9810642984463568
+amr3Dchannel_w,20,2,greedy-QM,0.9614353430792459
+amr3Dchannel_w,20,3,greedy-QM,0.9391072867509997
+amr3Dchannel_w,20,4,greedy-QM,0.913797192743441
+amr3Dchannel_w,20,5,greedy-QM,0.884978772687149
+amr3Dchannel_w,20,6,greedy-QM,0.8526888283599185
+amr3Dchannel_w,20,7,greedy-QM,0.8177264336957158
+amr3Dchannel_w,20,8,greedy-QM,0.7773032378528789
+amr3Dchannel_w,20,9,greedy-QM,0.7355690063695511
+amr3Dchannel_w,20,10,greedy-QM,0.6880073963148474
+amr3Dchannel_w,20,1,greedy-CM,0.9824813439914121
+amr3Dchannel_w,20,2,greedy-CM,0.9630592392413116
+amr3Dchannel_w,20,3,greedy-CM,0.933227660337413
+amr3Dchannel_w,20,4,greedy-CM,0.8860019494882859
+amr3Dchannel_w,20,5,greedy-CM,0.8176409547331804
+amr3Dchannel_w,20,6,greedy-CM,0.7266179835220018
+amr3Dchannel_w,20,7,greedy-CM,0.578609120368245
+amr3Dchannel_w,20,8,greedy-CM,0.3959090917011637
+amr3Dchannel_w,20,9,greedy-CM,0.2823491603525362
+amr3Dchannel_w,20,10,greedy-CM,0.2137170988445013
+amr3Dchannel_w,20,1,POD (leading-r),0.9951993496356561
+amr3Dchannel_w,20,2,POD (leading-r),0.9820160474454583
+amr3Dchannel_w,20,3,POD (leading-r),0.9688246427831998
+amr3Dchannel_w,20,4,POD (leading-r),0.9584962557683787
+amr3Dchannel_w,20,5,POD (leading-r),0.9477763229185021
+amr3Dchannel_w,20,6,POD (leading-r),0.9370809222819164
+amr3Dchannel_w,20,7,POD (leading-r),0.9279522376977927
+amr3Dchannel_w,20,8,POD (leading-r),0.9188191951491865
+amr3Dchannel_w,20,9,POD (leading-r),0.908998114813557
+amr3Dchannel_w,20,10,POD (leading-r),0.9010330380345517
+amr3Dchannel_w,20,1,SparseModesNet Pi3Net (selected),0.9585947702257879
+amr3Dchannel_w,20,2,SparseModesNet Pi3Net (selected),0.947889420123165
+amr3Dchannel_w,20,3,SparseModesNet Pi3Net (selected),0.9433554316264565
+amr3Dchannel_w,20,4,SparseModesNet Pi3Net (selected),0.9612481480216664
+amr3Dchannel_w,20,5,SparseModesNet Pi3Net (selected),0.9938116137131608
+amr3Dchannel_w,20,6,SparseModesNet Pi3Net (selected),0.96928451525574
+amr3Dchannel_w,20,7,SparseModesNet Pi3Net (selected),0.8134850733593937
+amr3Dchannel_w,20,8,SparseModesNet Pi3Net (selected),1.3654121669777424
+amr3Dchannel_w,20,9,SparseModesNet Pi3Net (selected),0.2336075905774758
+amr3Dchannel_w,20,10,SparseModesNet Pi3Net (selected),0.12020542407547442
+amr3Dchannel_w,20,1,SparseModesNet Pi3Net (leading-r),0.7878845212386695
+amr3Dchannel_w,20,2,SparseModesNet Pi3Net (leading-r),0.7646933269330206
+amr3Dchannel_w,20,3,SparseModesNet Pi3Net (leading-r),0.7299720996793878
+amr3Dchannel_w,20,4,SparseModesNet Pi3Net (leading-r),0.6798283424361592
+amr3Dchannel_w,20,5,SparseModesNet Pi3Net (leading-r),0.6070971910310583
+amr3Dchannel_w,20,6,SparseModesNet Pi3Net (leading-r),0.48701053619245693
+amr3Dchannel_w,20,7,SparseModesNet Pi3Net (leading-r),0.3430445118246474
+amr3Dchannel_w,20,8,SparseModesNet Pi3Net (leading-r),0.23044023344132047
+amr3Dchannel_w,20,9,SparseModesNet Pi3Net (leading-r),0.15117990835177275
+amr3Dchannel_w,20,10,SparseModesNet Pi3Net (leading-r),0.0874957330794791
+amr3Dchannel_w,50,1,greedy-QM,0.9810642984463568
+amr3Dchannel_w,50,2,greedy-QM,0.9614353430792459
+amr3Dchannel_w,50,3,greedy-QM,0.9391072867509997
+amr3Dchannel_w,50,4,greedy-QM,0.9138133668757616
+amr3Dchannel_w,50,5,greedy-QM,0.8851353810478596
+amr3Dchannel_w,50,6,greedy-QM,0.8537268927423163
+amr3Dchannel_w,50,7,greedy-QM,0.8179730428046698
+amr3Dchannel_w,50,8,greedy-QM,0.7788835389916174
+amr3Dchannel_w,50,9,greedy-QM,0.7349989497988939
+amr3Dchannel_w,50,10,greedy-QM,0.6881228909683841
+amr3Dchannel_w,50,1,greedy-CM,0.9824813439914121
+amr3Dchannel_w,50,2,greedy-CM,0.9630592392413116
+amr3Dchannel_w,50,3,greedy-CM,0.931891079935403
+amr3Dchannel_w,50,4,greedy-CM,0.8860019494882859
+amr3Dchannel_w,50,5,greedy-CM,0.8176409547331804
+amr3Dchannel_w,50,6,greedy-CM,0.7190015475666773
+amr3Dchannel_w,50,7,greedy-CM,0.5914398089999657
+amr3Dchannel_w,50,8,greedy-CM,0.4002235762866783
+amr3Dchannel_w,50,9,greedy-CM,0.26866076941466194
+amr3Dchannel_w,50,10,greedy-CM,0.22133327461390892
+amr3Dchannel_w,50,1,POD (leading-r),0.9951993496356561
+amr3Dchannel_w,50,2,POD (leading-r),0.9820160474454583
+amr3Dchannel_w,50,3,POD (leading-r),0.9688246427831998
+amr3Dchannel_w,50,4,POD (leading-r),0.9584962557683787
+amr3Dchannel_w,50,5,POD (leading-r),0.9477763229185021
+amr3Dchannel_w,50,6,POD (leading-r),0.9370809222819164
+amr3Dchannel_w,50,7,POD (leading-r),0.9279522376977927
+amr3Dchannel_w,50,8,POD (leading-r),0.9188191951491865
+amr3Dchannel_w,50,9,POD (leading-r),0.908998114813557
+amr3Dchannel_w,50,10,POD (leading-r),0.9010330380345517
+amr3Dchannel_w,50,1,SparseModesNet Pi3Net (selected),0.9809764349324676
+amr3Dchannel_w,50,2,SparseModesNet Pi3Net (selected),0.9530507916679737
+amr3Dchannel_w,50,3,SparseModesNet Pi3Net (selected),0.9774744468118163
+amr3Dchannel_w,50,4,SparseModesNet Pi3Net (selected),0.9791955672710907
+amr3Dchannel_w,50,5,SparseModesNet Pi3Net (selected),0.9946485460274821
+amr3Dchannel_w,50,6,SparseModesNet Pi3Net (selected),1.0810052309832037
+amr3Dchannel_w,50,7,SparseModesNet Pi3Net (selected),1.048172973038403
+amr3Dchannel_w,50,8,SparseModesNet Pi3Net (selected),0.8684132020584301
+amr3Dchannel_w,50,9,SparseModesNet Pi3Net (selected),0.6099951079187755
+amr3Dchannel_w,50,10,SparseModesNet Pi3Net (selected),0.22674513045114936
+amr3Dchannel_w,50,1,SparseModesNet Pi3Net (leading-r),0.7878845212386695
+amr3Dchannel_w,50,2,SparseModesNet Pi3Net (leading-r),0.7646933269330206
+amr3Dchannel_w,50,3,SparseModesNet Pi3Net (leading-r),0.7299720996793878
+amr3Dchannel_w,50,4,SparseModesNet Pi3Net (leading-r),0.6798283424361592
+amr3Dchannel_w,50,5,SparseModesNet Pi3Net (leading-r),0.6070971910310583
+amr3Dchannel_w,50,6,SparseModesNet Pi3Net (leading-r),0.48701053619245693
+amr3Dchannel_w,50,7,SparseModesNet Pi3Net (leading-r),0.3430445118246474
+amr3Dchannel_w,50,8,SparseModesNet Pi3Net (leading-r),0.23044023344132047
+amr3Dchannel_w,50,9,SparseModesNet Pi3Net (leading-r),0.15117990835177275
+amr3Dchannel_w,50,10,SparseModesNet Pi3Net (leading-r),0.0874957330794791
+amr3Dchannel_w,80,1,greedy-QM,0.9810642984463568
+amr3Dchannel_w,80,2,greedy-QM,0.9614353430792459
+amr3Dchannel_w,80,3,greedy-QM,0.9387378715022412
+amr3Dchannel_w,80,4,greedy-QM,0.9111886621995723
+amr3Dchannel_w,80,5,greedy-QM,0.8803202224801444
+amr3Dchannel_w,80,6,greedy-QM,0.8485064285504674
+amr3Dchannel_w,80,7,greedy-QM,0.8111243937708826
+amr3Dchannel_w,80,8,greedy-QM,0.77393622188391
+amr3Dchannel_w,80,9,greedy-QM,0.7334308357624536
+amr3Dchannel_w,80,10,greedy-QM,0.6890549072768343
+amr3Dchannel_w,80,1,greedy-CM,0.9824813439914121
+amr3Dchannel_w,80,2,greedy-CM,0.9630592392413116
+amr3Dchannel_w,80,3,greedy-CM,0.931891079935403
+amr3Dchannel_w,80,4,greedy-CM,0.8860019494882859
+amr3Dchannel_w,80,5,greedy-CM,0.8176409547331804
+amr3Dchannel_w,80,6,greedy-CM,0.7190015475666773
+amr3Dchannel_w,80,7,greedy-CM,0.5765531629603574
+amr3Dchannel_w,80,8,greedy-CM,0.3945601826445793
+amr3Dchannel_w,80,9,greedy-CM,0.2727441798816861
+amr3Dchannel_w,80,10,greedy-CM,0.20660742728984494
+amr3Dchannel_w,80,1,POD (leading-r),0.9951993496356561
+amr3Dchannel_w,80,2,POD (leading-r),0.9820160474454583
+amr3Dchannel_w,80,3,POD (leading-r),0.9688246427831998
+amr3Dchannel_w,80,4,POD (leading-r),0.9584962557683787
+amr3Dchannel_w,80,5,POD (leading-r),0.9477763229185021
+amr3Dchannel_w,80,6,POD (leading-r),0.9370809222819164
+amr3Dchannel_w,80,7,POD (leading-r),0.9279522376977927
+amr3Dchannel_w,80,8,POD (leading-r),0.9188191951491865
+amr3Dchannel_w,80,9,POD (leading-r),0.908998114813557
+amr3Dchannel_w,80,10,POD (leading-r),0.9010330380345517
+amr3Dchannel_w,80,1,SparseModesNet Pi3Net (selected),0.8260862154391461
+amr3Dchannel_w,80,2,SparseModesNet Pi3Net (selected),0.8385706121934405
+amr3Dchannel_w,80,3,SparseModesNet Pi3Net (selected),0.8374390166094378
+amr3Dchannel_w,80,4,SparseModesNet Pi3Net (selected),0.792036701075032
+amr3Dchannel_w,80,5,SparseModesNet Pi3Net (selected),0.7854440374408858
+amr3Dchannel_w,80,6,SparseModesNet Pi3Net (selected),0.6942659408840767
+amr3Dchannel_w,80,7,SparseModesNet Pi3Net (selected),0.5920981414069686
+amr3Dchannel_w,80,8,SparseModesNet Pi3Net (selected),0.45941661622338376
+amr3Dchannel_w,80,9,SparseModesNet Pi3Net (selected),0.2812260278498033
+amr3Dchannel_w,80,10,SparseModesNet Pi3Net (selected),0.08214262895259414
+amr3Dchannel_w,80,1,SparseModesNet Pi3Net (leading-r),0.7878845212386695
+amr3Dchannel_w,80,2,SparseModesNet Pi3Net (leading-r),0.7646933269330206
+amr3Dchannel_w,80,3,SparseModesNet Pi3Net (leading-r),0.7299720996793878
+amr3Dchannel_w,80,4,SparseModesNet Pi3Net (leading-r),0.6798283424361592
+amr3Dchannel_w,80,5,SparseModesNet Pi3Net (leading-r),0.6070971910310583
+amr3Dchannel_w,80,6,SparseModesNet Pi3Net (leading-r),0.48701053619245693
+amr3Dchannel_w,80,7,SparseModesNet Pi3Net (leading-r),0.3430445118246474
+amr3Dchannel_w,80,8,SparseModesNet Pi3Net (leading-r),0.23044023344132047
+amr3Dchannel_w,80,9,SparseModesNet Pi3Net (leading-r),0.15117990835177275
+amr3Dchannel_w,80,10,SparseModesNet Pi3Net (leading-r),0.0874957330794791

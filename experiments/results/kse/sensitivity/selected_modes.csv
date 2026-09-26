@@ -1,0 +1,81 @@
+experiment,s,method,r,selected_modes_0based_in_selection_order
+kse,10,SparseModesNet Pi2Net,1,0
+kse,10,SparseModesNet Pi2Net,2,0 1
+kse,10,SparseModesNet Pi2Net,3,0 1 7
+kse,10,SparseModesNet Pi2Net,4,0 1 7 5
+kse,10,SparseModesNet Pi2Net,5,0 1 7 5 2
+kse,10,SparseModesNet Pi2Net,6,0 1 7 5 2 4
+kse,10,SparseModesNet Pi2Net,7,0 1 7 5 2 4 9
+kse,10,SparseModesNet Pi2Net,8,0 1 7 5 2 4 9 8
+kse,10,SparseModesNet Pi2Net,9,0 1 7 5 2 4 9 8 6
+kse,10,SparseModesNet Pi2Net,10,0 1 7 5 2 4 9 8 6 3
+kse,10,SparseModesNet Pi3Net,1,0
+kse,10,SparseModesNet Pi3Net,2,0 7
+kse,10,SparseModesNet Pi3Net,3,0 7 1
+kse,10,SparseModesNet Pi3Net,4,0 7 1 5
+kse,10,SparseModesNet Pi3Net,5,0 7 1 5 4
+kse,10,SparseModesNet Pi3Net,6,0 7 1 5 4 2
+kse,10,SparseModesNet Pi3Net,7,0 7 1 5 4 2 9
+kse,10,SparseModesNet Pi3Net,8,0 7 1 5 4 2 9 8
+kse,10,SparseModesNet Pi3Net,9,0 7 1 5 4 2 9 8 6
+kse,10,SparseModesNet Pi3Net,10,0 7 1 5 4 2 9 8 6 3
+kse,20,SparseModesNet Pi2Net,1,19
+kse,20,SparseModesNet Pi2Net,2,19 18
+kse,20,SparseModesNet Pi2Net,3,19 18 16
+kse,20,SparseModesNet Pi2Net,4,19 18 16 17
+kse,20,SparseModesNet Pi2Net,5,19 18 16 17 15
+kse,20,SparseModesNet Pi2Net,6,19 18 16 17 15 13
+kse,20,SparseModesNet Pi2Net,7,19 18 16 17 15 13 14
+kse,20,SparseModesNet Pi2Net,8,19 18 16 17 15 13 14 12
+kse,20,SparseModesNet Pi2Net,9,19 18 16 17 15 13 14 12 7
+kse,20,SparseModesNet Pi2Net,10,19 18 16 17 15 13 14 12 7 10
+kse,20,SparseModesNet Pi3Net,1,19
+kse,20,SparseModesNet Pi3Net,2,19 18
+kse,20,SparseModesNet Pi3Net,3,19 18 16
+kse,20,SparseModesNet Pi3Net,4,19 18 16 17
+kse,20,SparseModesNet Pi3Net,5,19 18 16 17 15
+kse,20,SparseModesNet Pi3Net,6,19 18 16 17 15 13
+kse,20,SparseModesNet Pi3Net,7,19 18 16 17 15 13 12
+kse,20,SparseModesNet Pi3Net,8,19 18 16 17 15 13 12 9
+kse,20,SparseModesNet Pi3Net,9,19 18 16 17 15 13 12 9 7
+kse,20,SparseModesNet Pi3Net,10,19 18 16 17 15 13 12 9 7 8
+kse,50,SparseModesNet Pi2Net,1,0
+kse,50,SparseModesNet Pi2Net,2,0 10
+kse,50,SparseModesNet Pi2Net,3,0 10 44
+kse,50,SparseModesNet Pi2Net,4,0 10 44 13
+kse,50,SparseModesNet Pi2Net,5,0 10 44 13 19
+kse,50,SparseModesNet Pi2Net,6,0 10 44 13 19 11
+kse,50,SparseModesNet Pi2Net,7,0 10 44 13 19 11 9
+kse,50,SparseModesNet Pi2Net,8,0 10 44 13 19 11 9 2
+kse,50,SparseModesNet Pi2Net,9,0 10 44 13 19 11 9 2 26
+kse,50,SparseModesNet Pi2Net,10,0 10 44 13 19 11 9 2 26 47
+kse,50,SparseModesNet Pi3Net,1,0
+kse,50,SparseModesNet Pi3Net,2,0 10
+kse,50,SparseModesNet Pi3Net,3,0 10 11
+kse,50,SparseModesNet Pi3Net,4,0 10 11 13
+kse,50,SparseModesNet Pi3Net,5,0 10 11 13 19
+kse,50,SparseModesNet Pi3Net,6,0 10 11 13 19 9
+kse,50,SparseModesNet Pi3Net,7,0 10 11 13 19 9 34
+kse,50,SparseModesNet Pi3Net,8,0 10 11 13 19 9 34 2
+kse,50,SparseModesNet Pi3Net,9,0 10 11 13 19 9 34 2 30
+kse,50,SparseModesNet Pi3Net,10,0 10 11 13 19 9 34 2 30 14
+kse,80,SparseModesNet Pi2Net,1,44
+kse,80,SparseModesNet Pi2Net,2,44 67
+kse,80,SparseModesNet Pi2Net,3,44 67 37
+kse,80,SparseModesNet Pi2Net,4,44 67 37 62
+kse,80,SparseModesNet Pi2Net,5,44 67 37 62 53
+kse,80,SparseModesNet Pi2Net,6,44 67 37 62 53 48
+kse,80,SparseModesNet Pi2Net,7,44 67 37 62 53 48 49
+kse,80,SparseModesNet Pi2Net,8,44 67 37 62 53 48 49 39
+kse,80,SparseModesNet Pi2Net,9,44 67 37 62 53 48 49 39 41
+kse,80,SparseModesNet Pi2Net,10,44 67 37 62 53 48 49 39 41 61
+kse,80,SparseModesNet Pi3Net,1,54
+kse,80,SparseModesNet Pi3Net,2,54 67
+kse,80,SparseModesNet Pi3Net,3,54 67 37
+kse,80,SparseModesNet Pi3Net,4,54 67 37 68
+kse,80,SparseModesNet Pi3Net,5,54 67 37 68 66
+kse,80,SparseModesNet Pi3Net,6,54 67 37 68 66 51
+kse,80,SparseModesNet Pi3Net,7,54 67 37 68 66 51 47
+kse,80,SparseModesNet Pi3Net,8,54 67 37 68 66 51 47 74
+kse,80,SparseModesNet Pi3Net,9,54 67 37 68 66 51 47 74 62
+kse,80,SparseModesNet Pi3Net,10,54 67 37 68 66 51 47 74 62 63

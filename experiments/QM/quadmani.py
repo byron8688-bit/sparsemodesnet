@@ -1,4 +1,5 @@
 """Quadratic manifold computation using greedy algorithm."""
+import time
 import jax
 import jax.numpy as jnp
 from jax.lax import fori_loop
@@ -87,7 +88,9 @@ def quadmani_greedy(
     idx_in=None,
     feature_map=default_feature_map,
     shifting=True,
+    return_time=False,
 ):
+    """Compute a quadratic manifold with the greedy algorithm."""
     if r is None:
         r = REDUCED_DIMENSION.value
     if n_vectors_to_check is None:
@@ -96,6 +99,7 @@ def quadmani_greedy(
         reg_magnitude = REG_MAGNITUDE.value
     if idx_in is None:
         idx_in = jnp.asarray(IDX_IN.value, dtype=jnp.int32)
+
     if shifting:
         shift_value = jnp.mean(data_points, axis=1)
     else:
@@ -105,7 +109,7 @@ def quadmani_greedy(
     with jax.default_device(jax.devices('cpu')[0]):
         phi, sigma, psit = jnp.linalg.svd(shift_data(data_points, shift_value))
     ### !!! END OF CHANGE !!! ###
-    
+
     shifted_svd = ShiftedSVD(phi, sigma, psit, shift_value)
     return quadmani_greedy_from_svd(
         shifted_svd,
@@ -114,6 +118,7 @@ def quadmani_greedy(
         reg_magnitude,
         idx_in,
         feature_map,
+        return_time
     )
 
 
@@ -124,7 +129,14 @@ def quadmani_greedy_from_svd(
     reg_magnitude=None,
     idx_in=None,
     feature_map=default_feature_map,
+    return_time=False,
 ):
+    """Greedy quadratic manifold from a precomputed (shifted) SVD.
+
+    If ``return_time`` is True, the wall-clock time (seconds) of the greedy
+    selection and the final least-squares fit is appended to the returned
+    tuple.
+    """
     if r is None:
         r = REDUCED_DIMENSION.value
     if n_vectors_to_check is None:
@@ -134,6 +146,8 @@ def quadmani_greedy_from_svd(
     if idx_in is None:
         idx_in = jnp.asarray(IDX_IN.value, dtype=jnp.int32)
     phi, sigma, psit, shift_value = shifted_svd
+
+    t_start = time.perf_counter()
     idx_out = jnp.setdiff1d(
         jnp.arange(0, len(sigma), 1), idx_in, assume_unique=True)
     i = 1
@@ -156,7 +170,13 @@ def quadmani_greedy_from_svd(
     V2S2 = V2T.T * sigma_2
     H = feature_map(embedded_snapshots)
     W, _ = lstsq_l2(H.T, V2S2, reg_magnitude=reg_magnitude)
-    return V, phi[:, idx_out] @ W.T, shift_value, idx_in
+    Wbar = phi[:, idx_out] @ W.T
+    if not return_time:
+        return V, Wbar, shift_value, idx_in
+    # JAX dispatches asynchronously; block so the timer covers the actual work.
+    jax.block_until_ready((V, Wbar, shift_value, idx_in))
+    train_time = time.perf_counter() - t_start
+    return V, Wbar, shift_value, idx_in, train_time
 
 
 def lstsq_l2(A, B, reg_magnitude=None):
