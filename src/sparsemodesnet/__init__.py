@@ -8,7 +8,8 @@ from .config import (
     TrainingConfig,
     PreprocessingConfig,
     SparsityConfig,
-    ExperimentConfig
+    ExperimentConfig,
+    DataConfig,
 )
 from .decoder_models.model import SparseModesNet, StateDecoder
 from .linalg.pod import compute_pod_basis
@@ -20,26 +21,24 @@ from .viz.omega_evolve import omega_evolve
 
 __all__ = [
     # Configurations
-    'SparseModesNetConfig',
-    'NetworkConfig',
-    'TrainingConfig',
-    'PreprocessingConfig',
-    'SparsityConfig',
-    'ExperimentConfig',
-
+    "SparseModesNetConfig",
+    "NetworkConfig",
+    "TrainingConfig",
+    "PreprocessingConfig",
+    "SparsityConfig",
+    "ExperimentConfig",
+    "DataConfig",
     # Core components
-    'SparseModesNet',
-    'StateDecoder',
-    'PODReconDataset',
-    'compute_pod_basis',
-    'zca_whitening_matrix',
-    'train_sparsemodesnet',
-    
+    "SparseModesNet",
+    "StateDecoder",
+    "PODReconDataset",
+    "compute_pod_basis",
+    "zca_whitening_matrix",
+    "train_sparsemodesnet",
     # Main driver function
-    'fit'
-
+    "fit",
     # Visualizations
-    'omega_evolve' 
+    "omega_evolve",
 ]
 
 __version__ = "0.1.0"

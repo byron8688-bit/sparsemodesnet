@@ -10,7 +10,7 @@ requires = ["hatchling"]
 
 [tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["osx-arm64", "linux-64"]
+platforms = ["osx-arm64", { platform = "linux-64", cuda = "12.6" }]
 
 [tool.pixi.pypi-dependencies]
 sparsemodesnet = { path = ".", editable = true }
@@ -19,7 +19,7 @@ sparsemodesnet = { path = ".", editable = true }
 
 [tool.pixi.dependencies]
 black = ">=25.1.0,<26"
-pytorch = ">=2.7.0,<3"
+# pytorch = ">=2.7.0,<3"
 numpy = ">=2.2.6,<3"
 torchvision = ">=0.22.0,<0.23"
 pandas = ">=2.2.3,<3"
@@ -38,6 +38,14 @@ flax = ">=0.10.2,<0.11"
 cython = ">=3.1.2,<4"
 h5py = ">=3.14.0,<4"
 pyvista = ">=0.46.3,<0.47"
+c-compiler = ">=1.10.0,<3"
 
 [dependency-groups]
 test = ["pytest"]
+
+[tool.pixi.target.linux-64.dependencies]
+pytorch-gpu = ">=2.7.0,<2.8"
+cuda-version = "12.6.*"
+
+[tool.pixi.target.osx-arm64.dependencies]
+pytorch = ">=2.7.0,<2.8"

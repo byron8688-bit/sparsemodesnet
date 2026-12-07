@@ -24,7 +24,7 @@ def omega_evolve(omegas, I_nn, s, filename='omega_evolution.png',
     # Create figure with subplots
     fig, ax = plt.subplots(1, 1, figsize=(11, 6))
     plt.rcParams.update({
-        "text.usetex": True,
+        "text.usetex": False,
         "font.family": "sans-serif",
         "font.sans-serif": [
              'Ubuntu', # 'DejaVu Sans', 'Helvetica', 'Arial', 'Liberation Sans',
